@@ -1,0 +1,44 @@
+﻿@model LoginViewModel
+@{
+    ViewData["Title"] = "Login";
+}
+<style>
+    .content-wrapper {
+        padding: 20px;
+        max-width: 1000px;
+        margin: 0 auto;
+        font-family: sans-serif;
+    }
+</style>
+
+<div class="content-wrapper">
+    <div class="row">
+        <div class="col-6">
+            <h2>@ViewData["Title"]</h2>
+        </div>
+    </div>
+    <hr />
+
+    <form asp-controller="Auth" asp-action="Login" method="post">
+        <div class="validation-summary">
+            <div asp-validation-summary="All" class="text-danger">
+            </div>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Email"></label>
+            <input asp-for="Email" class="form-control" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Password"></label>
+            <input asp-for="Password" class="form-control" />
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <input asp-for="RememberMe" type="checkbox" />
+            <label asp-for="RememberMe"> Keep me logged in</label>
+        </div>
+        <button type="submit" class="btn btn-success mt-1">Login</button>
+        <a class="btn btn-primary" asp-action="Register" asp-controller="Auth">Register</a>
+    </form>
+</div>
